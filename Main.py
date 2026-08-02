@@ -5,7 +5,7 @@
 import numpy as np
 
 #Variables Globales
-CantidadDeIncognitas:int = 40
+CantidadDeIncognitas:int
 
 def archivo(nombreDelArchivo:str) -> list[list[str]]: #esta funcion convierte la entrada en una matriz con todo los datos
     with open(nombreDelArchivo , "rt") as archivo:
@@ -21,10 +21,9 @@ def AXB(sistemaUnido:list[list[str]]):#->tuple[list[float], list[str], list[floa
         A.append(list())
         for i in range(0,len(sistemaUnido[0])-2,1):
             A[n].append(float(sistemaUnido[n][i]))
-        for i in range(len(sistemaUnido)-2,len(sistemaUnido)-1,1):
-            X.append(sistemaUnido[len(sistemaUnido)-1][len(sistemaUnido[i])-2])
-        for i in range(len(sistemaUnido)-2,len(sistemaUnido)-1,1):
-            B.append(float(sistemaUnido[len(sistemaUnido)-1][len(sistemaUnido[i])-1]))
+
+        X.append(sistemaUnido[n][len(sistemaUnido[0])-2])        
+        B.append(float(sistemaUnido[n][len(sistemaUnido[0])-1]))
     return axb
         
 def verificacionDeAlinealidadEntreEcuaciones(A:list)-> bool:# Revisa que la matris A sea cuadrada y su det != 0
@@ -55,20 +54,25 @@ def acomodoRapidoParaMejorarLaConvergencia(A:list[list],B:list)->list:
     ValoresFinales:list[list] #Aca pongo B'
     
     for i in range(0,len(A),1):
+        None
         
 def iteracionGaussSeidel(A:list,X:list,B:list,ErrorDeseado = (10^-3), soluciones:list = True)->list:
-    if soluciones: solucion = [0 for i in range(0,len(X))] #en caso de no conocer una solucion, inicializa todas en 0
+    if soluciones == True:
+        soluciones = [0 for i in range(0,len(X))] #en caso de no conocer una solucion, inicializa todas en 0
     for i in range(0,len(X)):
-        valor:int = 0
+        valor:float = 0
         for j in range(0,len(A[i])):
             if j!=i: valor -= (A[i][j] * soluciones[j])
-        valor += B[j]
-        valor = valor/valor[i][i]
+        valor += B[i]
+        valor = valor/A[i][i]
         soluciones[i] = valor
     return soluciones
             
             
-#sistema = archivo("Prueba - Hoja 1.csv")
-#sistema = matriz = np.random.rand(40, 42)
-#A,X,B = AXB(sistema)
-#verificacionDeAlinealidadEntreEcuaciones(A)
+sistema = archivo("Prueba - Hoja 1.csv")
+A,X,B = AXB(sistema)
+sol = iteracionGaussSeidel(A=A,X=X,B=B, ErrorDeseado= 0)
+print(sol)
+for a in range(5):
+    sol = iteracionGaussSeidel(A=A,X=X,B=B, ErrorDeseado= 0, soluciones=sol)
+    print(sol)
