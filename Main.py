@@ -4,8 +4,6 @@
 #from .DetectadoDeOrden import MatrizPonderadaDeEcuaciones
 import numpy as np
 
-#Variables Globales
-CantidadDeIncognitas:int
 
 def archivo(nombreDelArchivo:str) -> list[list[str]]: #esta funcion convierte la entrada en una matriz con todo los datos
     with open(nombreDelArchivo , "rt") as archivo:
